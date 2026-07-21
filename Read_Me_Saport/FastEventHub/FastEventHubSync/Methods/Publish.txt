@@ -1,0 +1,7 @@
+# Publish\<TContainer\>(Action\<TContainer\> setup = null)
+
+`EventPool.Get` → `setup` → handlers → `Release`.
+
+```csharp
+FastEventHubSync.Publish<HitEvt>(e => e.Damage = 25);
+```

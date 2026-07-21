@@ -1,0 +1,3 @@
+# Gate\<T\>(float cooldownSeconds, bool skipIfRunning = true)
+
+Ограничивает частоту событий (cooldown) на потоке.

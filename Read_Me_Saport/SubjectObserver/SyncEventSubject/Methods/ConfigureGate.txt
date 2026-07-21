@@ -1,0 +1,10 @@
+# ConfigureGate\<TContainer\>(float cooldownSeconds, bool skipIfRunning)
+
+Включает Gate (анти-спам) для типа события на этом Subject.
+
+```csharp
+subject.ConfigureGate<MyEvt>(0.2f, skipIfRunning: true);
+```
+
+- `cooldownSeconds` — пауза между вызовами  
+- `skipIfRunning: true` — `InvokeAction` во время cooldown игнорируется  

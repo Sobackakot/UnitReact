@@ -1,0 +1,13 @@
+# ExtentionMethods
+
+Операторы и хелперы для любого `ISubscribable<T>` (ReactiveProperty, MessageBroker, FastEventHubRx, EventBinding…).
+
+| Класс | Файл |
+|-------|------|
+| ReactiveSyncExtensions | [ReactiveSyncExtensions.txt](ReactiveSyncExtensions/ReactiveSyncExtensions.txt) |
+| ReactiveAsyncExtensions | [ReactiveAsyncExtensions.txt](ReactiveAsyncExtensions/ReactiveAsyncExtensions.txt) |
+
+```csharp
+source.Where(...).Take(3).Subscribe(...).AddTo(_bag);
+source.SubscribeAsync(async (v, ct) => { ... }, token).AddTo(_bag);
+```

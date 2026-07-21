@@ -1,0 +1,29 @@
+# PooledAsyncEventSubject
+
+**Namespace:** `Lucky38.UnitReact.Core`  
+**База:** AsyncEventSubject  
+**Пул:** да — см. [Pool](../../Pool/00_Index.txt)
+
+## Зачем
+
+Async локальный Subject + пул событий.
+
+## Вызов
+
+```csharp
+var subject = new PooledAsyncEventSubject();
+await subject.InvokePooledActionAsync<MyEvt>(e => e.Value = 42);
+```
+
+`MyEvt` должен реализовать `IPoolableEvent`.
+
+## Подписка / отписка
+
+`AsyncObserverContext.RegisterAsync` + `SubscribeAll` / `UnsubscribeAll`.
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `InvokePooledActionAsync` | [Methods/InvokePooledActionAsync.txt](Methods/InvokePooledActionAsync.txt) |
+| `ConfigureAsyncGate`, `EnableReplay`, `EnablePooledReplay` | унаследованы — [Gate_и_Replay.txt](../Gate_и_Replay.txt) |

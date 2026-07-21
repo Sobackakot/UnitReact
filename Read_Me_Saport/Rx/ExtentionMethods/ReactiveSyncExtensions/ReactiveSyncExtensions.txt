@@ -1,0 +1,31 @@
+# ReactiveSyncExtensions
+
+**Namespace:** `Lucky38.UnitReact.Core`  
+**Сборка:** `UnitReact`  
+**Тип:** static class (extension methods)
+
+## Зачем нужен
+
+Операторы и хелперы для любого `ISubscribable<T>`: фильтр, лимит, cooldown, lifecycle.
+
+## Цепочка
+
+```csharp
+MessageBroker.Receive<Msg>()
+    .Skip(1)
+    .Where(m => m.Ok)
+    .Take(3)
+    .Subscribe(Handle)
+    .AddTo(_bag);
+```
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `Where` | [Methods/Where.txt](Methods/Where.txt) |
+| `Take` | [Methods/Take.txt](Methods/Take.txt) |
+| `Skip` | [Methods/Skip.txt](Methods/Skip.txt) |
+| `Gate` | [Methods/Gate.txt](Methods/Gate.txt) |
+| `Subscribe(Action)` для Unit | [Methods/Subscribe_Unit.txt](Methods/Subscribe_Unit.txt) |
+| `AddTo` | [Methods/AddTo.txt](Methods/AddTo.txt) |

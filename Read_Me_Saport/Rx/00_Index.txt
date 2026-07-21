@@ -1,0 +1,43 @@
+# Rx — реактивный слой
+
+**Пула нет** (в отличие от SubjectObserver / FastEventHub).
+
+```
+Rx/
+  RxProperty/         — состояние и сигналы
+  ExtentionMethods/   — операторы и async-подписка
+  MessageBroker/
+  EventBinding/
+  CompositeDisposable/
+```
+
+---
+
+## [RxProperty](RxProperty/)
+
+| Класс | Роль | Файл |
+|-------|------|------|
+| ReactiveProperty | Состояние + уведомление | [ReactiveProperty.txt](RxProperty/ReactiveProperty/ReactiveProperty.txt) |
+| ReactiveTrigger | Сигнал без данных | [ReactiveTrigger.txt](RxProperty/ReactiveTrigger/ReactiveTrigger.txt) |
+| Unit | Пустой тип для триггеров | [Unit.txt](RxProperty/Unit/Unit.txt) |
+
+---
+
+## Шины и адаптеры
+
+| Класс | Роль | Файл |
+|-------|------|------|
+| MessageBroker | Простая глобальная шина | [MessageBroker.txt](MessageBroker/MessageBroker.txt) |
+| EventBinding | C# event → подписка | [EventBinding.txt](EventBinding/EventBinding.txt) |
+| CompositeDisposable | Сумка отписок | [CompositeDisposable.txt](CompositeDisposable/CompositeDisposable.txt) |
+
+---
+
+## [ExtentionMethods](ExtentionMethods/)
+
+| Класс | Роль | Файл |
+|-------|------|------|
+| ReactiveSyncExtensions | Where / Take / Skip / Gate / AddTo | [ReactiveSyncExtensions.txt](ExtentionMethods/ReactiveSyncExtensions/ReactiveSyncExtensions.txt) |
+| ReactiveAsyncExtensions | SubscribeAsync | [ReactiveAsyncExtensions.txt](ExtentionMethods/ReactiveAsyncExtensions/ReactiveAsyncExtensions.txt) |
+
+Отписка: `IDisposable` или [CompositeDisposable](CompositeDisposable/CompositeDisposable.txt).

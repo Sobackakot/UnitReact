@@ -1,0 +1,37 @@
+# Gate и Replay — Subject / Observer
+
+Доступны на `*EventSubject` (в т.ч. Pooled*). Observer сам Gate/Replay не настраивает — только Subject.
+
+## Gate (анти-спам)
+
+Ограничивает частоту `Invoke*` по типу события.
+
+| Subject | Метод |
+|---------|--------|
+| Sync / PooledSync | `ConfigureGate<T>(cooldownSeconds, skipIfRunning)` |
+| Async / PooledAsync | `ConfigureAsyncGate<T>(cooldownSeconds, skipIfRunning)` |
+
+```csharp
+subject.ConfigureGate<MyEvt>(0.2f, skipIfRunning: true);
+subject.InvokeAction(evt); // может быть проигнорирован gate'ом
+```
+
+## Replay (история для опоздавших)
+
+Опоздавший observer при подписке получает последние события из буфера.
+
+| Метод | Когда |
+|-------|--------|
+| `EnableReplay<T>(capacity)` | обычные (непуловые) события |
+| `EnablePooledReplay<T>(capacity)` | `IPoolableEvent` |
+
+```csharp
+subject.EnableReplay<MyEvt>(1);
+// или
+subject.EnablePooledReplay<HitEvt>(1);
+
+observer.Register<MyEvt>(OnEvt);
+observer.SubscribeAll(); // получит replay, если буфер не пуст
+```
+
+Для async с токеном replay: `SubscribeAllAsync(token)` на `AsyncObserverContext`.

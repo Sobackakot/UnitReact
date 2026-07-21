@@ -1,0 +1,3 @@
+# Release(TContainer e)
+
+Вызывает `e.Release()` и возвращает объект в пул.

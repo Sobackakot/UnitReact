@@ -1,0 +1,39 @@
+# FastEventHubAsync
+
+**Namespace:** `Lucky38.UnitReact.Core`
+
+## Зачем
+
+Глобальная async-публикация pooled-событий (UniTask).
+
+## Вызов
+
+```csharp
+FastEventHubAsync.ConfigureGate<HitEvt>(0.1f, skipIfRunning: true);
+
+await FastEventHubAsync.PublishAsync<HitEvt>(e => e.Damage = 25);
+```
+
+## Подписка
+
+```csharp
+using var sub = FastEventHubAsync.Subscribe<HitEvt>(async (e, ct) =>
+{
+    await UniTask.Delay(50, cancellationToken: ct);
+    Apply(e.Damage);
+});
+```
+
+Или `AsyncObserverContext` (global) + `RegisterAsync` + `SubscribeAll`.
+
+## Отписка
+
+`Dispose` / `AddTo` / `UnsubscribeAll`.
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `PublishAsync` | [Methods/PublishAsync.txt](Methods/PublishAsync.txt) |
+| `Subscribe` | [Methods/Subscribe.txt](Methods/Subscribe.txt) |
+| `ConfigureGate` | [Methods/ConfigureGate.txt](Methods/ConfigureGate.txt) |

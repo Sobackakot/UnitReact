@@ -1,0 +1,49 @@
+# FastEventHubSync
+
+**Namespace:** `Lucky38.UnitReact.Core`
+
+## Зачем
+
+Глобальная синхронная публикация pooled-событий (бой, тики, частые сигналы).
+
+## Событие (пул)
+
+```csharp
+sealed class HitEvt : IPoolableEvent
+{
+    public int Damage;
+    public void Release() => Damage = 0;
+}
+```
+
+См. [IPoolableEvent](../../Pool/IPoolableEvent/IPoolableEvent.txt).
+
+## Вызов
+
+```csharp
+FastEventHubSync.ConfigureGate<HitEvt>(0.1f, skipIfRunning: true); // опционально, анти-спам
+
+FastEventHubSync.Publish<HitEvt>(e => e.Damage = 25);
+FastEventHubSync.Publish<HitEvt>(); // без setup
+```
+
+## Подписка
+
+```csharp
+using var sub = FastEventHubRx.Receive<HitEvt>()
+    .Where(e => e.Damage > 0)
+    .Subscribe(e => Apply(e.Damage));
+```
+
+Или через `SyncObserverContext` без subject в конструкторе + `Register` + `SubscribeAll`.
+
+## Отписка
+
+`sub.Dispose()` или `.AddTo(_bag)` / `UnsubscribeAll()` у Observer.
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `Publish` | [Methods/Publish.txt](Methods/Publish.txt) |
+| `ConfigureGate` | [Methods/ConfigureGate.txt](Methods/ConfigureGate.txt) |

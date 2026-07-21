@@ -1,0 +1,3 @@
+# Register\<TContainer\>(Action\<TContainer\> handler)
+
+Регистрирует sync-обработчик и сигнатуру. После всех Register — `SubscribeAll()`.

@@ -1,0 +1,7 @@
+# AddTo(this IDisposable, CompositeDisposable manager)
+
+Кладёт подписку в сумку жизненного цикла.
+
+```csharp
+source.Subscribe(...).AddTo(_bag);
+```

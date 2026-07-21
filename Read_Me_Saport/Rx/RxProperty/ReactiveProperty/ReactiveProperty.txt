@@ -1,0 +1,39 @@
+# ReactiveProperty\<T\>
+
+**Namespace:** `Lucky38.UnitReact.Core`  
+**Пул:** нет
+
+## Зачем
+
+Локальное состояние + уведомление при изменении (HP, золото, флаги, UI).
+
+## Вызов
+
+```csharp
+var hp = new ReactiveProperty<int>(100);
+hp.Value = 80;   // уведомит, если значение изменилось
+int v = hp.Value;
+int cast = hp;   // implicit
+```
+
+## Подписка
+
+```csharp
+using var sub = hp.Subscribe(val => Debug.Log(val));
+// сразу получит текущее Value
+
+hp.Skip(1).Where(v => v > 0).Subscribe(OnHp).AddTo(_bag);
+```
+
+## Отписка
+
+`sub.Dispose()` / `AddTo(_bag)` / `hp.Dispose()` (все подписчики).
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| ctor | [Methods/ctor.txt](Methods/ctor.txt) |
+| `Value` | [Methods/Value.txt](Methods/Value.txt) |
+| `Subscribe` | [Methods/Subscribe.txt](Methods/Subscribe.txt) |
+| `Dispose` | [Methods/Dispose.txt](Methods/Dispose.txt) |

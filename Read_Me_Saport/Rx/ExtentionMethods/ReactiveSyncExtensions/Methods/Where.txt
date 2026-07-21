@@ -1,0 +1,3 @@
+# Where\<T\>(Func\<T, bool\> predicate)
+
+Пропускает только значения, для которых `predicate` = true.

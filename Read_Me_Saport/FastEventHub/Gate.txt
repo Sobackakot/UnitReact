@@ -1,0 +1,29 @@
+# Gate — FastEventHub
+
+Анти-спам на глобальном хабе. Настраивается **один раз на тип** события.
+
+| Класс | Метод |
+|-------|--------|
+| FastEventHubSync | `ConfigureGate<T>(cooldownSeconds, skipIfRunning)` |
+| FastEventHubAsync | `ConfigureGate<T>(cooldownSeconds, skipIfRunning)` |
+| FastEventHubRx | Gate нет отдельно — публикация идёт через Sync; используйте `ConfigureGate` на Sync **или** оператор `.Gate()` на потоке Receive |
+
+```csharp
+// sync
+FastEventHubSync.ConfigureGate<HitEvt>(0.1f, skipIfRunning: true);
+FastEventHubSync.Publish<HitEvt>(e => e.Damage = 25);
+
+// async
+FastEventHubAsync.ConfigureGate<HitEvt>(0.1f, skipIfRunning: true);
+await FastEventHubAsync.PublishAsync<HitEvt>(e => e.Damage = 25);
+
+// rx: либо ConfigureGate на Sync, либо
+FastEventHubRx.Receive<HitEvt>()
+    .Gate(0.1f)
+    .Subscribe(...);
+```
+
+## Replay
+
+У FastEventHub **нет** EnableReplay (в отличие от Subject/Observer).  
+Опоздавшие подписчики прошлые Publish не получают.

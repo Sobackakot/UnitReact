@@ -1,0 +1,38 @@
+# MessageBroker
+
+**Namespace:** `Lucky38.UnitReact.Core`  
+**Глобально:** да  
+**Пул:** нет
+
+## Зачем
+
+Простая глобальная шина для любого `T` (UI-логи, уведомления, слабая связь).
+
+## Вызов
+
+```csharp
+struct DamageMsg { public int Amount; }
+
+MessageBroker.Publish(new DamageMsg { Amount = 10 });
+```
+
+## Подписка
+
+```csharp
+MessageBroker.Receive<DamageMsg>()
+    .Where(m => m.Amount > 0)
+    .Subscribe(m => Apply(m.Amount))
+    .AddTo(_bag);
+```
+
+## Отписка
+
+`IDisposable.Dispose` / `AddTo` / `MessageBroker.ClearAll<DamageMsg>()`.
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `Publish` | [Methods/Publish.txt](Methods/Publish.txt) |
+| `Receive` | [Methods/Receive.txt](Methods/Receive.txt) |
+| `ClearAll` | [Methods/ClearAll.txt](Methods/ClearAll.txt) |

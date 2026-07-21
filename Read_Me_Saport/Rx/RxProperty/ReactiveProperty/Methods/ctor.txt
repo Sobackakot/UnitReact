@@ -1,0 +1,10 @@
+# ReactiveProperty\<T\>(T initialValue = default)
+
+Создаёт свойство с начальным значением.
+
+```csharp
+var hp = new ReactiveProperty<int>(100);
+var name = new ReactiveProperty<string>(); // default = null
+```
+
+**Параметры:** `initialValue` — стартовое значение (по умолчанию `default(T)`).

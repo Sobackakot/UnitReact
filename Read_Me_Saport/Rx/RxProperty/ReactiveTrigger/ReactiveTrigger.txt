@@ -1,0 +1,39 @@
+# ReactiveTrigger
+
+**Namespace:** `Lucky38.UnitReact.Core`  
+**Сигнал:** `Unit` (без данных)  
+**Пул:** нет
+
+## Зачем
+
+Локальный импульс: клик UI, «сделай раз». Значение не хранит; подписка не вызывается сразу.
+
+## Вызов
+
+```csharp
+var click = new ReactiveTrigger()
+    .WithGate(0.2f, skipIfRunning: true); // опционально, анти-даблклик
+
+click.Invoke();
+```
+
+## Подписка
+
+```csharp
+using var sub = click.Subscribe(() => DoSomething());
+// или
+click.Subscribe(_ => DoSomething()).AddTo(_bag);
+```
+
+## Отписка
+
+`Dispose` / `AddTo` / `Clear()` / `Dispose()` на самом триггере.
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `WithGate` | [Methods/WithGate.txt](Methods/WithGate.txt) |
+| `Invoke` | [Methods/Invoke.txt](Methods/Invoke.txt) |
+| `Subscribe` | [Methods/Subscribe.txt](Methods/Subscribe.txt) |
+| `Clear` / `Dispose` | [Methods/Clear.txt](Methods/Clear.txt) |

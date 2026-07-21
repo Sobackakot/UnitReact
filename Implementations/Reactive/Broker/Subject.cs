@@ -3,8 +3,8 @@ using System.Collections.Generic;
 
 namespace Lucky38.UnitReact.Core
 {
-    /// <summary>Локальный pub/sub по типу T. Не хранит последнее значение.</summary>
-    public class Subject<T> : ISubscribable<T>, IDisposable
+    /// <summary>Внутренний канал для MessageBroker. Снаружи используйте MessageBroker / *EventSubject.</summary>
+    internal class Subject<T> : ISubscribable<T>, IDisposable
     {
         private readonly List<Action<T>> _observers = new();
 

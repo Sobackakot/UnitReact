@@ -1,0 +1,40 @@
+# PooledSyncEventSubject
+
+**Namespace:** `Lucky38.UnitReact.Core`  
+**База:** SyncEventSubject  
+**Пул:** да — см. [Pool](../../Pool/00_Index.txt)
+
+## Зачем
+
+Синхронный локальный Subject без аллокации события на каждый вызов.
+
+## Событие
+
+```csharp
+sealed class MyEvt : IPoolableEvent
+{
+    public int Value;
+    public void Release() => Value = 0; // сброс всех полей
+}
+```
+
+## Вызов
+
+```csharp
+var subject = new PooledSyncEventSubject();
+subject.InvokePooledAction<MyEvt>(e => e.Value = 42);
+// Get → fill → InvokeAction → Release
+```
+
+## Подписка / отписка
+
+Как у SyncEventSubject: `SyncObserverContext.Register` + `SubscribeAll` / `UnsubscribeAll`.
+
+**Не кэшируйте** ссылку на `MyEvt` после handler'а — объект уходит в пул.
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `InvokePooledAction` | [Methods/InvokePooledAction.txt](Methods/InvokePooledAction.txt) |
+| `InvokeAction`, `ConfigureGate`, `EnableReplay`, `EnablePooledReplay` | унаследованы от SyncEventSubject — [Gate_и_Replay.txt](../Gate_и_Replay.txt) |

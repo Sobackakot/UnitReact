@@ -1,0 +1,3 @@
+# ConfigureGate\<TContainer\>(float cooldownSeconds, bool skipIfRunning)
+
+Async-gate (cooldown) для типа события.

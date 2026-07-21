@@ -1,0 +1,8 @@
+# implicit operator T
+
+Неявное приведение к `T` — возвращает `Value`.
+
+```csharp
+ReactiveProperty<int> hp = new(100);
+int v = hp; // = 100
+```

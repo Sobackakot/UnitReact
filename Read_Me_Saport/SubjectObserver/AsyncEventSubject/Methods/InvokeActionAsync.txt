@@ -1,0 +1,3 @@
+# InvokeActionAsync\<TContainer\>(TContainer container)
+
+Доставляет событие async-наблюдателям и ждёт завершения.

@@ -1,0 +1,37 @@
+# CompositeDisposable
+
+**Namespace:** `Lucky38.UnitReact.Core`
+
+## Зачем
+
+Сумка подписок: один `Dispose()` снимает все. Основной способ lifecycle-отписки для Rx / Hub / Binding.
+
+## Как применять
+
+```csharp
+readonly CompositeDisposable _bag = new();
+
+hp.Subscribe(OnHp).AddTo(_bag);
+MessageBroker.Receive<Msg>().Subscribe(OnMsg).AddTo(_bag);
+FastEventHubRx.Receive<HitEvt>().Subscribe(OnHit).AddTo(_bag);
+
+void OnDestroy() => _bag.Dispose();
+```
+
+Альтернатива без сумки:
+
+```csharp
+using var sub = source.Subscribe(...); // Dispose в конце using
+// или
+var sub = source.Subscribe(...);
+sub.Dispose();
+```
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `Add` | [Methods/Add.txt](Methods/Add.txt) |
+| `Dispose` | [Methods/Dispose.txt](Methods/Dispose.txt) |
+
+Extension: `IDisposable.AddTo(CompositeDisposable)` — см. [ReactiveSyncExtensions](../ExtentionMethods/ReactiveSyncExtensions/ReactiveSyncExtensions.txt).

@@ -1,0 +1,3 @@
+# InvokePooledActionAsync\<TContainer\>(Action\<TContainer\> fill)
+
+Пул → fill → `InvokeActionAsync` → Release.

@@ -1,0 +1,3 @@
+# Subscribe(this ISubscribable\<Unit\>, Action action)
+
+Подписка на сигнал без аргумента в колбэке (для ReactiveTrigger и т.п.).

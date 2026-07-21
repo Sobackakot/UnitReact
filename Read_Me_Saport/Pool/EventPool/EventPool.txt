@@ -1,0 +1,31 @@
+# EventPool\<TContainer\>
+
+**Namespace:** `Lucky38.UnitReact.Core`
+
+## Зачем
+
+Пул экземпляров `IPoolableEvent`. Обычно вызывается внутри PooledSubject / FastEventHub; можно вручную.
+
+## Как применять
+
+```csharp
+var e = EventPool<HitEvt>.Get();
+try
+{
+    e.Damage = 10;
+    // ...
+}
+finally
+{
+    EventPool<HitEvt>.Release(e);
+}
+```
+
+Для обычного кода предпочтительнее `InvokePooledAction` / `FastEventHubSync.Publish` — они делают Get/Release сами.
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `Get` | [Methods/Get.txt](Methods/Get.txt) |
+| `Release` | [Methods/Release.txt](Methods/Release.txt) |

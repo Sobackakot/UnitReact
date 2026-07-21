@@ -1,0 +1,12 @@
+# RxProperty
+
+Состояние и локальные сигналы (без пула).
+
+| Класс | Файл |
+|-------|------|
+| ReactiveProperty | [ReactiveProperty.txt](ReactiveProperty/ReactiveProperty.txt) |
+| ReactiveTrigger | [ReactiveTrigger.txt](ReactiveTrigger/ReactiveTrigger.txt) |
+| Unit | [Unit.txt](Unit/Unit.txt) |
+
+Операторы: [../ExtentionMethods/](../ExtentionMethods/)  
+Отписка: [../CompositeDisposable/CompositeDisposable.txt](../CompositeDisposable/CompositeDisposable.txt)

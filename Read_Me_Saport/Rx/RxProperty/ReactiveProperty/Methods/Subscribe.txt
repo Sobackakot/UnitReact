@@ -1,0 +1,10 @@
+# Subscribe(Action\<T\> action)
+
+Подписывает колбэк. **Сразу** вызывает `action` с текущим `Value`, затем добавляет в список.
+
+**Возврат:** `IDisposable` — вызовите `Dispose()` для отписки.
+
+```csharp
+var sub = hp.Subscribe(v => Debug.Log(v));
+sub.Dispose();
+```

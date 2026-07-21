@@ -1,0 +1,3 @@
+# Receive\<T\>() → ISubscribable\<T\>
+
+Возвращает поток канала `T` для `Subscribe` / операторов.

@@ -1,0 +1,9 @@
+# ConfigureAsyncGate\<TContainer\>(float cooldownSeconds, bool skipIfRunning)
+
+Async Gate (анти-спам) для типа события.
+
+```csharp
+subject.ConfigureAsyncGate<MyEvt>(0.2f, skipIfRunning: true);
+```
+
+Во время cooldown `InvokeActionAsync` пропускается (если `skipIfRunning: true`).

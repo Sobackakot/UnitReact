@@ -1,0 +1,5 @@
+# ConfigureGate\<TContainer\>(float cooldownSeconds, bool skipIfRunning)
+
+Настраивает cooldown для типа. Вызвать один раз (например при старте сцены).
+
+- `skipIfRunning: true` — `Publish` во время cooldown игнорируется

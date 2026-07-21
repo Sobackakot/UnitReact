@@ -1,0 +1,32 @@
+# IPoolableEvent
+
+**Namespace:** `Lucky38.UnitReact.Core`
+
+## Зачем
+
+Контракт события для пула (SubjectObserver Pooled* и FastEventHub).
+
+## Как реализовать
+
+```csharp
+sealed class MyEvt : IPoolableEvent
+{
+    public int Value;
+    public void Release()
+    {
+        Value = 0; // сброс ВСЕХ полей
+    }
+}
+```
+
+## Правила
+
+- После Publish / InvokePooled* объект возвращается в пул
+- Не кэшируйте ссылку в handler'е
+- `Release()` вызывается пулом автоматически
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `Release` | [Methods/Release.txt](Methods/Release.txt) |

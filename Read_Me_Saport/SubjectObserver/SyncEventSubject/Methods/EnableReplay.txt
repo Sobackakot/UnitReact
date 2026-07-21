@@ -1,0 +1,9 @@
+# EnableReplay\<TContainer\>(int capacity = 1)
+
+Включает Replay: опоздавший observer при `SubscribeAll` получит последние события из буфера.
+
+```csharp
+subject.EnableReplay<MyEvt>(capacity: 1);
+```
+
+Для непуловых типов. Для `IPoolableEvent` — см. `EnablePooledReplay`.

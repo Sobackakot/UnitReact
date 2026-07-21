@@ -1,0 +1,3 @@
+# PublishAsync\<TContainer\>(Action\<TContainer\> setup = null)
+
+Пул → setup → await всех handlers → Release.

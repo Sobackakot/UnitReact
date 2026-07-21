@@ -1,0 +1,3 @@
+# SubscribeAllAsync(CancellationToken replayToken)
+
+Подписка с токеном для async-replay опоздавшим подписчикам.

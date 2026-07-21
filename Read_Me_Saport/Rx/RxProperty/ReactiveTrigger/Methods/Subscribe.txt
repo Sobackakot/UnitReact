@@ -1,0 +1,5 @@
+# Subscribe(Action\<Unit\> action)
+
+Подписка на сигнал. **Не** вызывается сразу (в отличие от ReactiveProperty).
+
+Для удобства есть extension: `Subscribe(Action)` без аргумента — см. [ReactiveSyncExtensions](../../../ExtentionMethods/ReactiveSyncExtensions/ReactiveSyncExtensions.txt).

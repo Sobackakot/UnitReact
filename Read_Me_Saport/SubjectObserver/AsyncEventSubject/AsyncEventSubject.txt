@@ -1,0 +1,49 @@
+# AsyncEventSubject
+
+**Namespace:** `Lucky38.UnitReact.Core`  
+**Интерфейс:** `IAsyncEventSubject`
+
+## Зачем
+
+Локальный async-диспетчер (UniTask). Подписка через `AsyncObserverContext`.
+
+## Как применить
+
+```csharp
+var subject = new AsyncEventSubject();
+await subject.InvokeActionAsync(evt);
+```
+
+Observer:
+
+```csharp
+class MyObs : AsyncObserverContext, IInitializable
+{
+    public MyObs(IAsyncEventSubject subject) : base(subject, subject) { }
+
+    public void Initialize()
+    {
+        RegisterAsync<MyEvt>(OnMyEvt);
+        SubscribeAll();
+    }
+
+    async UniTask OnMyEvt(MyEvt e, CancellationToken ct)
+    {
+        await UniTask.Delay(10, cancellationToken: ct);
+    }
+}
+```
+
+## Отписка
+
+`UnsubscribeAll()`.
+
+## Методы
+
+| Метод | Описание | Файл |
+|-------|----------|------|
+| `InvokeActionAsync<T>` | Доставить и дождаться async-обработчиков | [Methods/InvokeActionAsync.txt](Methods/InvokeActionAsync.txt) |
+| `ConfigureAsyncGate<T>` | Async Gate (анти-спам) | [Methods/ConfigureAsyncGate.txt](Methods/ConfigureAsyncGate.txt) |
+| `EnableReplay<T>` / `EnablePooledReplay<T>` | Replay (как у Sync) | [../Gate_и_Replay.txt](../Gate_и_Replay.txt) |
+
+Для пула вызова — [PooledAsyncEventSubject](../PooledAsyncEventSubject/PooledAsyncEventSubject.txt).

@@ -1,0 +1,3 @@
+# RegisterAsync\<TContainer\>(Func\<TContainer, CancellationToken, UniTask\> handler)
+
+Регистрирует async-обработчик. Затем `SubscribeAll` или `SubscribeAllAsync`.
