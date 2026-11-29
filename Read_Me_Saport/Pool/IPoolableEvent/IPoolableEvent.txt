@@ -4,7 +4,7 @@
 
 ## Зачем
 
-Контракт события для пула (SubjectObserver Pooled* и FastEventHub).
+Контракт pooled-события (SubjectObserver Pooled* и FastEventHub). Только для `class`; обычным `struct`/`class` без пула этот интерфейс не нужен.
 
 ## Как реализовать
 

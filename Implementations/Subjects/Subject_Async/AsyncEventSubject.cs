@@ -5,12 +5,12 @@ using UnityEngine;
 
 namespace Lucky38.UnitReact.Core
 {
-    /// <summary>Асинхронный Subject: InvokeActionAsync + gate/replay.</summary>
+    /// <summary>Асинхронный Subject: InvokeActionAsync + gate (struct/class).</summary>
     public class AsyncEventSubject : AsyncGatedSubject, IAsyncEventSubject
     {
         /// <summary>Доставляет событие всем async-наблюдателям и ждёт завершения.</summary>
         /// <param name="container">Экземпляр события.</param>
-        public async UniTask InvokeActionAsync<TContainer>(TContainer container) where TContainer : class
+        public async UniTask InvokeActionAsync<TContainer>(TContainer container)
         {
             Type eventType = typeof(TContainer);
             Type signatureType = typeof(Func<TContainer, CancellationToken, UniTask>);
@@ -21,7 +21,6 @@ namespace Lucky38.UnitReact.Core
 
             try
             {
-                RecordHistory(container);
                 var live = SnapshotAsyncObserver(eventType);
                 var tasks = ListPool<UniTask>.Rent();
                 try
@@ -45,7 +44,7 @@ namespace Lucky38.UnitReact.Core
         private static async UniTask SafeReactAsync<TContainer>(
             IAsyncObserverHandler observer,
             TContainer container,
-            CancellationToken token) where TContainer : class
+            CancellationToken token)
         {
             try
             {

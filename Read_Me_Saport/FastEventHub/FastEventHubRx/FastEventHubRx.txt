@@ -4,7 +4,7 @@
 
 ## Зачем
 
-Rx-обёртка sync-канала хаба: операторы Where/Take/Skip + Subscribe.
+Rx-обёртка sync-канала хаба: операторы Where/Take/Skip + Subscribe. `TContainer` — любой `struct`/`class`.
 
 ## Подписка
 

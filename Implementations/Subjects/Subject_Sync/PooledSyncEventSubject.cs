@@ -14,7 +14,7 @@ namespace Lucky38.UnitReact.Core
             try
             {
                 fill?.Invoke(container);
-                InvokeAction(container);
+                InvokeAction(in container);
             }
             finally
             {

@@ -1,6 +1,6 @@
 # FromEvent\<T\>(Action\<Action\<T\>\> add, Action\<Action\<T\>\> remove)
 
-Создаёт `ISubscribable<T>` из пары add/remove делегата события.
+Создаёт `ISubscribable<T>` из пары add/remove делегата события. `T` — любой `struct`/`class`.
 
 **Параметры:**
 - `add` — например `h => OnHeal += h`

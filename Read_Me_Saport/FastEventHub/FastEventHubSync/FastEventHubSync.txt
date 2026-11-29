@@ -4,12 +4,23 @@
 
 ## Зачем
 
-Глобальная синхронная публикация pooled-событий (бой, тики, частые сигналы).
+Глобальная синхронная публикация событий: `struct`/`class` без пула и pooled-события (бой, тики, частые сигналы).
 
-## Событие (пул)
+## Событие
+
+Обычное событие — любой `struct`/`class`:
 
 ```csharp
-sealed class HitEvt : IPoolableEvent
+struct HitEvt
+{
+    public int Damage;
+}
+```
+
+Pooled-событие (опционально) — `class : IPoolableEvent, new()`:
+
+```csharp
+sealed class PooledHitEvt : IPoolableEvent
 {
     public int Damage;
     public void Release() => Damage = 0;
@@ -23,8 +34,12 @@ sealed class HitEvt : IPoolableEvent
 ```csharp
 FastEventHubSync.ConfigureGate<HitEvt>(0.1f, skipIfRunning: true); // опционально, анти-спам
 
-FastEventHubSync.Publish<HitEvt>(e => e.Damage = 25);
-FastEventHubSync.Publish<HitEvt>(); // без setup
+// без пула — struct/class
+FastEventHubSync.Publish(new HitEvt { Damage = 25 });
+
+// pooled — class : IPoolableEvent
+FastEventHubSync.Publish<PooledHitEvt>(e => e.Damage = 25);
+FastEventHubSync.Publish<PooledHitEvt>(); // без setup
 ```
 
 ## Подписка

@@ -15,7 +15,7 @@ var subject = new PooledAsyncEventSubject();
 await subject.InvokePooledActionAsync<MyEvt>(e => e.Value = 42);
 ```
 
-`MyEvt` должен реализовать `IPoolableEvent`.
+`MyEvt` должен быть `class : IPoolableEvent, new()`.
 
 ## Подписка / отписка
 
@@ -26,4 +26,4 @@ await subject.InvokePooledActionAsync<MyEvt>(e => e.Value = 42);
 | Метод | Файл |
 |-------|------|
 | `InvokePooledActionAsync` | [Methods/InvokePooledActionAsync.txt](Methods/InvokePooledActionAsync.txt) |
-| `ConfigureAsyncGate`, `EnableReplay`, `EnablePooledReplay` | унаследованы — [Gate_и_Replay.txt](../Gate_и_Replay.txt) |
+| `ConfigureAsyncGate` | унаследовано — [Gate.txt](../Gate.txt) |

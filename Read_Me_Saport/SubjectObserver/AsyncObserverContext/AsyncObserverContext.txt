@@ -6,6 +6,8 @@
 
 Асинхронный observer (UniTask) для локального AsyncEventSubject или глобального FastEventHubAsync.
 
+`RegisterAsync<TContainer>` принимает любой `struct`/`class`.
+
 ## Локальный Subject
 
 ```csharp
@@ -41,7 +43,7 @@ class GlobalAsyncObs : AsyncObserverContext
     public void Unbind() => UnsubscribeAll();
 }
 
-await FastEventHubAsync.PublishAsync<HitEvt>(e => { /* ... */ });
+await FastEventHubAsync.PublishAsync(new HitEvt { /* ... */ }); // struct/class
 ```
 
 ## Отписка
@@ -53,6 +55,6 @@ await FastEventHubAsync.PublishAsync<HitEvt>(e => { /* ... */ });
 | Метод | Файл |
 |-------|------|
 | `RegisterAsync` | [Methods/RegisterAsync.txt](Methods/RegisterAsync.txt) |
-| `SubscribeAll` / `SubscribeAllAsync` | [Methods/SubscribeAllAsync.txt](Methods/SubscribeAllAsync.txt) |
+| `SubscribeAll` | подписка после RegisterAsync |
 | `UnsubscribeAll` | отписка |
 | `SubscribeExternal` | внешний C# event |

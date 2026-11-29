@@ -14,13 +14,13 @@ namespace Lucky38.UnitReact.Core
         private readonly List<Action> _subscribers = new();
         private readonly List<Action> _unsubscribers = new();
 
-        public void RegisterSync<TContainer>(Action<TContainer> handler) where TContainer : class
+        public void RegisterSync<TContainer>(Action<TContainer> handler)
         {
             _subscribers.Add(() => HubSyncCache<TContainer>.Add(handler));
             _unsubscribers.Add(() => HubSyncCache<TContainer>.Remove(handler));
         }
 
-        public void RegisterAsync<TContainer>(Func<TContainer, CancellationToken, UniTask> handler) where TContainer : class
+        public void RegisterAsync<TContainer>(Func<TContainer, CancellationToken, UniTask> handler)
         {
             _subscribers.Add(() => HubAsyncCache<TContainer>.Add(handler));
             _unsubscribers.Add(() => HubAsyncCache<TContainer>.Remove(handler));
@@ -39,12 +39,6 @@ namespace Lucky38.UnitReact.Core
                     UnityEngine.Debug.LogException(e);
                 }
             }
-        }
-
-        public void SubscribeAllAsync(IObserver observer, CancellationToken replayToken)
-        {
-            // Global hub has no replay buffer — same as SubscribeAll.
-            SubscribeAll(observer);
         }
 
         public void UnsubscribeAll(IObserver observer)

@@ -7,7 +7,7 @@ namespace Lucky38.UnitReact.Core
 { 
     /// <summary>Асинхронный Subject с cooldown-gate на тип события.</summary>
     [EditorBrowsable(EditorBrowsableState.Never)]
-    public abstract class AsyncGatedSubject : AsyncReplayableSubject
+    public abstract class AsyncGatedSubject : ValidatedSubject
     {
         private readonly Dictionary<Type, IAsyncEventGate> _asyncGates = new();
 
@@ -15,7 +15,6 @@ namespace Lucky38.UnitReact.Core
         /// <param name="cooldownSeconds">Пауза между вызовами.</param>
         /// <param name="skipIfRunning">true — игнорировать Invoke во время cooldown.</param>
         public void ConfigureAsyncGate<TContainer>(float cooldownSeconds, bool skipIfRunning)
-            where TContainer : class
         {
             if (_asyncGates.TryGetValue(typeof(TContainer), out var oldGate))
                 oldGate.Dispose();

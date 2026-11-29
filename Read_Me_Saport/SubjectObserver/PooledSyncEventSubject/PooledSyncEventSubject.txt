@@ -37,4 +37,4 @@ subject.InvokePooledAction<MyEvt>(e => e.Value = 42);
 | Метод | Файл |
 |-------|------|
 | `InvokePooledAction` | [Methods/InvokePooledAction.txt](Methods/InvokePooledAction.txt) |
-| `InvokeAction`, `ConfigureGate`, `EnableReplay`, `EnablePooledReplay` | унаследованы от SyncEventSubject — [Gate_и_Replay.txt](../Gate_и_Replay.txt) |
+| `InvokeAction`, `ConfigureGate` | унаследованы от SyncEventSubject — [Gate.txt](../Gate.txt) |

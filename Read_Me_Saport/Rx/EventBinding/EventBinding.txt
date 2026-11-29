@@ -7,6 +7,8 @@
 
 Обернуть обычный C# / Unity event в подписку с операторами и единой отпиской.
 
+`T` — любой `struct`/`class`.
+
 ## Как применить
 
 ```csharp
@@ -30,4 +32,4 @@ OnHeal?.Invoke(15f); // вызов исходного event
 
 | Метод | Файл |
 |-------|------|
-| `FromEvent` | [Methods/FromEvent.txt](Methods/FromEvent.txt) |
+| `FromEvent<T>` | [Methods/FromEvent.txt](Methods/FromEvent.txt) |

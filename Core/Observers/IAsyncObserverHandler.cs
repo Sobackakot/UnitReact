@@ -6,9 +6,9 @@ namespace Lucky38.UnitReact.Core
     /// <summary>Асинхронная реакция на событие (вызывается Subject'ом).</summary>
     public interface IAsyncObserverHandler : IObserver
     {
-        /// <summary>Асинхронно обрабатывает событие <typeparamref name="TContainer"/>.</summary>
+        /// <summary>Асинхронно обрабатывает событие <typeparamref name="TContainer"/> (struct/class).</summary>
         /// <param name="evt">Экземпляр события.</param>
         /// <param name="token">Токен отмены (gate / lifecycle).</param>
-        UniTask ReactAsync<TContainer>(TContainer evt, CancellationToken token) where TContainer : class;
+        UniTask ReactAsync<TContainer>(TContainer evt, CancellationToken token);
     }
 }

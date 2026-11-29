@@ -19,12 +19,12 @@ namespace Lucky38.UnitReact.Core
             _subject = subject ?? throw new ArgumentNullException(nameof(subject));
         }
 
-        public void RegisterSync<TContainer>(Action<TContainer> handler) where TContainer : class
+        public void RegisterSync<TContainer>(Action<TContainer> handler)
         {
             GetOrAdd(typeof(TContainer)).Add(handler);
         }
 
-        public void RegisterAsync<TContainer>(Func<TContainer, CancellationToken, UniTask> handler) where TContainer : class
+        public void RegisterAsync<TContainer>(Func<TContainer, CancellationToken, UniTask> handler)
         {
             GetOrAdd(typeof(TContainer)).Add(handler);
         }
@@ -42,28 +42,6 @@ namespace Lucky38.UnitReact.Core
                     UnityEngine.Debug.LogException(e);
                 }
             }
-        }
-
-        public void SubscribeAllAsync(IObserver observer, CancellationToken replayToken)
-        {
-            if (_subject is AsyncReplayableSubject asyncSubject)
-            {
-                foreach (var kv in _multiMap)
-                {
-                    try
-                    {
-                        if(observer is IAsyncObserverHandler asyncObserver)
-                        asyncSubject.SubscribeAsync(kv.Key, asyncObserver, replayToken);
-                    }
-                    catch (Exception e)
-                    {
-                        UnityEngine.Debug.LogException(e);
-                    }
-                }
-                return;
-            }
-
-            SubscribeAll(observer);
         }
 
         public void UnsubscribeAll(IObserver observer)

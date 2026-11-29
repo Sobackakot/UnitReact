@@ -7,6 +7,8 @@
 
 Локальный async-диспетчер (UniTask). Подписка через `AsyncObserverContext`.
 
+Контейнер события — любой `struct`/`class`; pooled-методы принимают только `class : IPoolableEvent, new()`.
+
 ## Как применить
 
 ```csharp
@@ -44,6 +46,7 @@ class MyObs : AsyncObserverContext, IInitializable
 |-------|----------|------|
 | `InvokeActionAsync<T>` | Доставить и дождаться async-обработчиков | [Methods/InvokeActionAsync.txt](Methods/InvokeActionAsync.txt) |
 | `ConfigureAsyncGate<T>` | Async Gate (анти-спам) | [Methods/ConfigureAsyncGate.txt](Methods/ConfigureAsyncGate.txt) |
-| `EnableReplay<T>` / `EnablePooledReplay<T>` | Replay (как у Sync) | [../Gate_и_Replay.txt](../Gate_и_Replay.txt) |
+
+Gate: [Gate.txt](../Gate.txt). Replay отсутствует.
 
 Для пула вызова — [PooledAsyncEventSubject](../PooledAsyncEventSubject/PooledAsyncEventSubject.txt).

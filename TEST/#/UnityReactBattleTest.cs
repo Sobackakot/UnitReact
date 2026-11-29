@@ -66,22 +66,22 @@ namespace Lucky38.UnitReact.Core.Tests
 
             try
             {
-                // 1. Old Subject/Observer tests
+                // 1. Subject/Observer tests (class + struct)
                 await Test_SyncDispatch();
                 await Test_SyncMultiObserverOrder();
                 await Test_SyncGateCooldown();
                 await Test_SyncGateSkipIfRunning();
-                await Test_SyncPooledReplayLateSubscribe();
                 await Test_AsyncDispatch();
                 await Test_AsyncGateSkipIfRunning();
-                await Test_AsyncPooledReplayLateSubscribe();
-                await Test_CloneableReplay();
+                await Test_StructSyncSubjectDispatch();
+                await Test_StructAsyncSubjectDispatch();
 
-                // 2. New Reactive 5 Types tests
+                // 2. Reactive 5 Types + Struct Hub tests
                 await Test_ReactiveProperty();
                 await Test_ReactiveTrigger();
                 await Test_MessageBroker();
                 await Test_FastEventHub();
+                await Test_StructFastEventHub();
                 await Test_EventBinding();
                 await Test_RxExtensions();
             }
@@ -137,10 +137,28 @@ namespace Lucky38.UnitReact.Core.Tests
             public void Release() => Value = 0;
         }
 
-        private sealed class CloneEvt : ICloneableEvent<CloneEvt>
+        private readonly struct SyncStructEvt
         {
-            public int Value;
-            public CloneEvt Clone() => new CloneEvt { Value = Value };
+            public readonly int Value;
+            public SyncStructEvt(int value) => Value = value;
+        }
+
+        private readonly struct AsyncStructEvt
+        {
+            public readonly int Value;
+            public AsyncStructEvt(int value) => Value = value;
+        }
+
+        private readonly struct GlobalSyncStructEvt
+        {
+            public readonly int Value;
+            public GlobalSyncStructEvt(int value) => Value = value;
+        }
+
+        private readonly struct GlobalAsyncStructEvt
+        {
+            public readonly int Value;
+            public GlobalAsyncStructEvt(int value) => Value = value;
         }
 
         private sealed class GlobalSyncEvt : IPoolableEvent
@@ -189,13 +207,37 @@ namespace Lucky38.UnitReact.Core.Tests
             }
         }
 
-        private sealed class CloneProbe : SyncObserverContext
+        private sealed class StructSyncProbe : SyncObserverContext
         {
             public readonly List<int> Received = new();
-            public CloneProbe(ISyncEventSubject subject) : base(subject, subject) { }
+            public StructSyncProbe(ISyncEventSubject subject) : base(subject, subject) { }
+            public StructSyncProbe() : base() { }
+
+            public void BindLocal()
+            {
+                Register<SyncStructEvt>(e => Received.Add(e.Value));
+                SubscribeAll();
+            }
+
+            public void BindGlobal()
+            {
+                Register<GlobalSyncStructEvt>(e => Received.Add(e.Value));
+                SubscribeAll();
+            }
+        }
+
+        private sealed class StructAsyncProbe : AsyncObserverContext
+        {
+            public readonly List<int> Received = new();
+            public StructAsyncProbe(IAsyncEventSubject subject) : base(subject, subject) { }
+
             public void Bind()
             {
-                Register<CloneEvt>(e => Received.Add(e.Value));
+                RegisterAsync<AsyncStructEvt>(async (e, ct) =>
+                {
+                    await UniTask.Yield(ct);
+                    Received.Add(e.Value);
+                });
                 SubscribeAll();
             }
         }
@@ -294,20 +336,6 @@ namespace Lucky38.UnitReact.Core.Tests
             await UniTask.Yield();
         }
 
-        private async UniTask Test_SyncPooledReplayLateSubscribe()
-        {
-            var subject = new PooledSyncEventSubject();
-            subject.EnablePooledReplay<SyncEvt>(1);
-
-            subject.InvokePooledAction<SyncEvt>(e => e.Value = 77);
-
-            var late = new SyncProbe(subject);
-            late.Bind();
-
-            Assert("SyncPooledReplay_LateSubscribe", late.Received.Count == 1 && late.Received[0] == 77, $"count={late.Received.Count}");
-            await UniTask.Yield();
-        }
-
         private async UniTask Test_AsyncDispatch()
         {
             var subject = new PooledAsyncEventSubject();
@@ -335,34 +363,33 @@ namespace Lucky38.UnitReact.Core.Tests
             Assert("AsyncGateSkipIfRunning", probe.Received.Count == 1 && probe.Received[0] == 1 && probe.MaxActive == 1, $"count={probe.Received.Count}, maxActive={probe.MaxActive}");
         }
 
-        private async UniTask Test_AsyncPooledReplayLateSubscribe()
-        {
-            var subject = new PooledAsyncEventSubject();
-            subject.EnablePooledReplay<AsyncEvt>(1);
-
-            await subject.InvokePooledActionAsync<AsyncEvt>(e => e.Value = 88);
-
-            var late = new AsyncProbe(subject);
-            late.Bind();
-            await UniTask.Delay(50);
-
-            Assert("AsyncPooledReplay_LateSubscribe", late.Received.Count == 1 && late.Received[0] == 88, $"count={late.Received.Count}");
-        }
-
-        private async UniTask Test_CloneableReplay()
+        private async UniTask Test_StructSyncSubjectDispatch()
         {
             var subject = new SyncEventSubject();
-            subject.EnableReplay<CloneEvt>(1);
+            var probe = new StructSyncProbe(subject);
+            probe.BindLocal();
 
-            var original = new CloneEvt { Value = 9 };
-            subject.InvokeAction(original);
-            original.Value = 0;
+            var evt = new SyncStructEvt(77);
+            subject.InvokeAction(in evt);
+            subject.InvokeAction(new SyncStructEvt(78));
 
-            var late = new CloneProbe(subject);
-            late.Bind();
-
-            Assert("CloneableReplay", late.Received.Count == 1 && late.Received[0] == 9, $"count={late.Received.Count}");
+            Assert("StructSyncSubjectDispatch",
+                probe.Received.Count == 2 && probe.Received[0] == 77 && probe.Received[1] == 78,
+                $"count={probe.Received.Count}");
             await UniTask.Yield();
+        }
+
+        private async UniTask Test_StructAsyncSubjectDispatch()
+        {
+            var subject = new AsyncEventSubject();
+            var probe = new StructAsyncProbe(subject);
+            probe.Bind();
+
+            await subject.InvokeActionAsync(new AsyncStructEvt(88));
+
+            Assert("StructAsyncSubjectDispatch",
+                probe.Received.Count == 1 && probe.Received[0] == 88,
+                $"count={probe.Received.Count}");
         }
 
         // =================================================================================
@@ -445,6 +472,44 @@ namespace Lucky38.UnitReact.Core.Tests
             await FastEventHubAsync.PublishAsync<GlobalAsyncEvt>(e => e.Value = 99);
 
             Assert("FastEventHub", syncVal == 42 && asyncVal == 99, $"sync={syncVal}, async={asyncVal}");
+        }
+
+        private async UniTask Test_StructFastEventHub()
+        {
+            int rxVal = 0;
+            int asyncVal = 0;
+
+            FastEventHubSync.ConfigureGate<GlobalSyncStructEvt>(0.1f, skipIfRunning: false);
+
+            var globalProbe = new StructSyncProbe();
+            globalProbe.BindGlobal();
+
+            using var sub1 = FastEventHubRx.Receive<GlobalSyncStructEvt>().Subscribe(e => rxVal = e.Value);
+            using var sub2 = FastEventHubAsync.Subscribe<GlobalAsyncStructEvt>(async (e, ct) =>
+            {
+                await UniTask.Delay(10, cancellationToken: ct);
+                asyncVal = e.Value;
+            });
+
+            try
+            {
+                var evt = new GlobalSyncStructEvt(123);
+                FastEventHubSync.Publish(in evt);
+                FastEventHubSync.Publish(new GlobalSyncStructEvt(456)); // Blocked by gate
+
+                await FastEventHubAsync.PublishAsync(new GlobalAsyncStructEvt(321));
+
+                Assert("StructFastEventHub",
+                    rxVal == 123 &&
+                    globalProbe.Received.Count == 1 &&
+                    globalProbe.Received[0] == 123 &&
+                    asyncVal == 321,
+                    $"rx={rxVal}, probeCount={globalProbe.Received.Count}, async={asyncVal}");
+            }
+            finally
+            {
+                globalProbe.UnsubscribeAll();
+            }
         }
 
         private event Action<int> OnTestEvent;

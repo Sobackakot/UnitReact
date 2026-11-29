@@ -1,7 +1,7 @@
 # SubjectObserver — локальный диспетчер
 
 **Роль:** инстанс Subject + Observer (DI).  
-**Пул:** да — через `Pooled*EventSubject` и [Pool](../Pool/00_Index.txt).  
+**Пул:** опционально — через `Pooled*EventSubject` и [Pool](../Pool/00_Index.txt).  
 **Rx-операторы:** нет (только Register / SubscribeAll).
 
 ## Публичные классы
@@ -29,8 +29,10 @@ Register* → SubscribeAll →  снаружи Invoke* / InvokePooled*
 UnsubscribeAll → отписка
 ```
 
-## Gate и Replay
+Контейнер события — любой `struct`/`class`. Pooled-методы (`InvokePooled*`) принимают только `class : IPoolableEvent, new()`.
 
-См. [Gate_и_Replay.txt](Gate_и_Replay.txt) — настраиваются на Subject (`ConfigureGate` / `EnableReplay` / …).
+## Gate
+
+См. [Gate.txt](Gate.txt) — настраивается на Subject (`ConfigureGate` / `ConfigureAsyncGate`). Replay отсутствует.
 
 Других Subject/Observer-типов в публичном API нет — не используйте базовые классы из IntelliSense.

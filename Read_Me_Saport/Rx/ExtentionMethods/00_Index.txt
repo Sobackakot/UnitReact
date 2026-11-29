@@ -7,7 +7,9 @@
 | ReactiveSyncExtensions | [ReactiveSyncExtensions.txt](ReactiveSyncExtensions/ReactiveSyncExtensions.txt) |
 | ReactiveAsyncExtensions | [ReactiveAsyncExtensions.txt](ReactiveAsyncExtensions/ReactiveAsyncExtensions.txt) |
 
+Внутренние реализации операторов: [Operators](../Operators/00_Index.txt) — `SelectObservable`, `DistinctUntilChangedObservable`.
+
 ```csharp
-source.Where(...).Take(3).Subscribe(...).AddTo(_bag);
+source.Select(...).DistinctUntilChanged(...).Where(...).Take(3).Subscribe(...).AddTo(_bag);
 source.SubscribeAsync(async (v, ct) => { ... }, token).AddTo(_bag);
 ```

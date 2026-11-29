@@ -1,7 +1,7 @@
 # FastEventHub — глобальная high-perf шина
 
 **Ссылка на объект:** не нужна (static).  
-**Пул:** да — событие = `IPoolableEvent` ([Pool](../Pool/00_Index.txt)).
+**Пул:** опционально — только для `class : IPoolableEvent, new()` ([Pool](../Pool/00_Index.txt)). Обычные `struct`/`class` публикуются без пула.
 
 Рабочие классы: Sync / Async / Rx.  
 Отдельный тип `FastEventHub` снаружи не используется (сигнатуры регистрируются сами при Subscribe/Register).
@@ -17,10 +17,10 @@
 - Sync: `FastEventHubRx.Receive` ← `FastEventHubSync.Publish`
 - Async: `FastEventHubAsync.Subscribe` или `AsyncObserverContext` ← `PublishAsync`
 
-Один тип события = одна сигнатура (sync и async на одном `T` не смешивать).
+Тип события — любой `struct`/`class`. Один тип события = одна сигнатура (sync и async на одном `T` не смешивать).
 
 ## Gate
 
 См. [Gate.txt](Gate.txt) — `ConfigureGate` на Sync и Async; для Rx — Gate на Sync или `.Gate()` на потоке.
 
-**Replay** у FastEventHub нет (только у Subject/Observer).
+**Replay** отсутствует: ни Subject/Observer, ни FastEventHub не хранят историю событий — опоздавшие подписчики прошлые Publish не получают.

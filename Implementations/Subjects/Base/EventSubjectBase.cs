@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Threading;
 
 namespace Lucky38.UnitReact.Core
 { 
@@ -14,18 +13,9 @@ namespace Lucky38.UnitReact.Core
         /// <summary>Подписывает наблюдателя на тип события.</summary>
         public virtual void Subscribe(Type eventType, IObserver observer)
         {
-            if (!TryAddObserver(eventType, observer))
-                return;
-
-            if (observer is ISyncObserverHandler syncObserver)
-                OnAfterSubscribe(eventType, syncObserver);
-
-            if (observer is IAsyncObserverHandler asyncObserver)
-                OnAfterSubscribeAsync(eventType, asyncObserver, CancellationTokenForReplay);
+            TryAddObserver(eventType, observer);
         }
-         
-        protected virtual CancellationToken CancellationTokenForReplay => CancellationToken.None;
-         
+
         protected bool TryAddObserver(Type eventType, IObserver observer)
         {
             if (!observers.TryGetValue(eventType, out var list))
@@ -42,13 +32,6 @@ namespace Lucky38.UnitReact.Core
             list.Add(new WeakObserverLink(observer));
             return true;
         }
-
-        protected virtual void OnAfterSubscribe(Type eventType, ISyncObserverHandler observer) { }
-
-        protected virtual void OnAfterSubscribeAsync(
-            Type eventType,
-            IAsyncObserverHandler observer,
-            CancellationToken token) { }
 
         /// <summary>Отписывает наблюдателя от типа события.</summary>
         public virtual void Unsubscribe(Type eventType, IObserver observer)

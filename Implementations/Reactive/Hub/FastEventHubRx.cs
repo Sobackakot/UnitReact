@@ -2,18 +2,16 @@ using System;
 
 namespace Lucky38.UnitReact.Core
 {
-    /// <summary>Rx-обёртка FastEventHub: Receive → Where/Take/Subscribe.</summary>
+    /// <summary>Rx-обёртка FastEventHub: Receive → Where/Take/Subscribe (struct/class).</summary>
     public static class FastEventHubRx
     {
-        /// <summary>Поток sync-событий хаба для операторов и подписки.</summary>
+        /// <summary>Поток sync-событий хаба для операторов и подписки (TContainer — любой struct/class).</summary>
         public static ISubscribable<TContainer> Receive<TContainer>()
-            where TContainer : class, IPoolableEvent, new()
         {
             return new HubObservable<TContainer>();
         }
 
         private class HubObservable<TContainer> : ISubscribable<TContainer>
-            where TContainer : class, IPoolableEvent, new()
         {
             public IDisposable Subscribe(Action<TContainer> action)
             {

@@ -2,7 +2,7 @@ using System;
 
 namespace Lucky38.UnitReact.Core
 {
-    /// <summary>Глобальный message bus: отдельный канал на каждый тип T.</summary>
+    /// <summary>Глобальный message bus: отдельный канал на каждый тип T (struct/class).</summary>
     public static class MessageBroker
     {
         private static class Cache<T>
@@ -10,11 +10,11 @@ namespace Lucky38.UnitReact.Core
             public static readonly Subject<T> Instance = new Subject<T>();
         }
 
-        /// <summary>Публикует сообщение в канал T.</summary>
+        /// <summary>Публикует сообщение в канал T (T — любой struct/class).</summary>
         /// <param name="message">Сообщение.</param>
         public static void Publish<T>(T message) => Cache<T>.Instance.Publish(message);
 
-        /// <summary>Возвращает поток сообщений типа T для подписки.</summary>
+        /// <summary>Возвращает поток сообщений типа T для подписки (T — любой struct/class).</summary>
         public static ISubscribable<T> Receive<T>() => Cache<T>.Instance;
 
         /// <summary>Очищает подписчиков канала T.</summary>

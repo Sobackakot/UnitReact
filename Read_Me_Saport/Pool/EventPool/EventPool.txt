@@ -4,7 +4,7 @@
 
 ## Зачем
 
-Пул экземпляров `IPoolableEvent`. Обычно вызывается внутри PooledSubject / FastEventHub; можно вручную.
+Пул экземпляров `IPoolableEvent` (`class`). Обычно вызывается внутри PooledSubject / FastEventHub; можно вручную.
 
 ## Как применять
 

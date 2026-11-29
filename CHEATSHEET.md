@@ -8,7 +8,7 @@ Namespace: `Lucky38.UnitReact.Core`
 | Локальное значение + уведомление | `ReactiveProperty<T>` |
 | Локальный сигнал без данных | `ReactiveTrigger` |
 | Глобальный message bus (любой `T`) | `MessageBroker` |
-| Глобальный pooled event (high-perf) | `FastEventHub*` |
+| Глобальный high-perf event (struct/class + pooled) | `FastEventHub*` |
 | Обернуть C# `event` | `EventBinding` |
 | DI-observer на Subject / Hub | `SyncObserverContext` / `AsyncObserverContext` |
 | Локальный диспетчер событий | `*EventSubject` |
@@ -127,12 +127,14 @@ MessageBroker.Receive<DamageMsg>()
 
 ---
 
-## 4. FastEventHub (pooled global)
+## 4. FastEventHub (global: struct/class + pooled)
 
-Контейнер: `class` + `IPoolableEvent` + `new()`.
+Событие — любой `struct`/`class` без пула. Pooled-режим (опционально) — только `class : IPoolableEvent, new()`.
 
 ```csharp
-sealed class HitEvt : IPoolableEvent
+struct HitEvt { public int Damage; }
+
+sealed class PooledHitEvt : IPoolableEvent
 {
     public int Damage;
     public void Release() => Damage = 0; // обязательно сброс
@@ -150,9 +152,12 @@ using var sub = FastEventHubRx.Receive<HitEvt>()
     .Where(e => e.Damage > 0)
     .Subscribe(e => Apply(e.Damage));
 
-// вызвать (setup заполняет pooled instance)
-FastEventHubSync.Publish<HitEvt>(e => e.Damage = 25);
-FastEventHubSync.Publish<HitEvt>(); // без setup
+// вызвать без пула (struct/class)
+FastEventHubSync.Publish(new HitEvt { Damage = 25 });
+
+// pooled-вариант (class : IPoolableEvent)
+FastEventHubSync.Publish<PooledHitEvt>(e => e.Damage = 25);
+FastEventHubSync.Publish<PooledHitEvt>(); // без setup
 
 // отписаться
 sub.Dispose();
@@ -175,8 +180,11 @@ using var sub = FastEventHubAsync.Subscribe<HitEvt>(async (e, ct) =>
 // gate
 FastEventHubAsync.ConfigureGate<HitEvt>(0.1f, skipIfRunning: true);
 
-// вызвать
-await FastEventHubAsync.PublishAsync<HitEvt>(e => e.Damage = 25);
+// вызвать без пула (struct/class)
+await FastEventHubAsync.PublishAsync(new HitEvt { Damage = 25 });
+
+// или pooled (class : IPoolableEvent)
+await FastEventHubAsync.PublishAsync<PooledHitEvt>(e => e.Damage = 25);
 ```
 
 **Вариант B — Через ObserverContext (для сложной логики и DI):**
@@ -213,6 +221,8 @@ FastEventHub.RegisterSignature(
 
 ## 5. EventBinding (C# event → ISubscribable)
 
+`T` — любой `struct`/`class`.
+
 ```csharp
 public event Action<float> OnHeal;
 
@@ -245,6 +255,9 @@ EventBinding.FromEvent<float>(
 ## 6. Операторы и extensions (на любом ISubscribable&lt;T&gt;)
 
 ```csharp
+source.Select(x => projection) // SelectObservable<TSource, TResult>
+source.DistinctUntilChanged()  // без подряд идущих повторов
+source.DistinctUntilChanged(x => key) // по вычисленному ключу
 source.Where(x => predicate)   // WhereObservable<T>
 source.Take(n)                 // первые n, потом авто-отписка
 source.Skip(n)                 // пропустить первые n
@@ -264,10 +277,12 @@ sub.AddTo(compositeDisposable);
 
 ```csharp
 MessageBroker.Receive<Msg>()
+    .Select(m => m.Payload)
+    .DistinctUntilChanged(p => p.Id)
     .Skip(1)
-    .Where(m => m.Ok)
+    .Where(p => p.Ok)
     .Take(3)
-    .SubscribeAsync(async (m, ct) => await Handle(m, ct), ct)
+    .SubscribeAsync(async (p, ct) => await Handle(p, ct), ct)
     .AddTo(_bag);
 ```
 
@@ -289,6 +304,8 @@ void Dispose() => _bag.Dispose(); // отпишет всё
 ---
 
 ## 8. SyncObserverContext / AsyncObserverContext
+
+`Register*<TContainer>` принимает любой `struct`/`class`. Pooled-методы — только `class : IPoolableEvent, new()`.
 
 ### Local Subject (DI)
 
@@ -326,8 +343,6 @@ class MyAsyncObs : AsyncObserverContext, IInitializable
     {
         RegisterAsync<MyEvt>(OnMyEvt);
         SubscribeAll();
-        // с replay token:
-        // SubscribeAllAsync(destroyCancellationToken);
     }
 
     async UniTask OnMyEvt(MyEvt e, CancellationToken ct)
@@ -353,8 +368,8 @@ class GlobalSyncObs : SyncObserverContext // base() → GlobalEventRouter
     public void Unbind() => UnsubscribeAll();
 }
 
-// publish снаружи:
-FastEventHubSync.Publish<HitEvt>(e => ...);
+// publish снаружи (struct/class без пула):
+FastEventHubSync.Publish(new HitEvt { Damage = 1 });
 ```
 
 ```csharp
@@ -368,7 +383,7 @@ class GlobalAsyncObs : AsyncObserverContext
     public void Unbind() => UnsubscribeAll();
 }
 
-await FastEventHubAsync.PublishAsync<HitEvt>(e => ...);
+await FastEventHubAsync.PublishAsync(new HitEvt { Damage = 1 });
 ```
 
 ### External C# event через Observer
@@ -386,14 +401,14 @@ SubscribeExternal<Action<float>>(
 
 ## 9. Subjects (локальный диспетчер)
 
+Контейнер события — любой `struct`/`class`. Pooled-методы — только `class : IPoolableEvent, new()`. Replay отсутствует.
+
 ```csharp
 // sync
 var sync = new SyncEventSubject();
 sync.ConfigureGate<MyEvt>(0.2f, skipIfRunning: true);
-sync.EnableReplay<MyEvt>(capacity: 1);
-sync.EnablePooledReplay<MyEvt>(capacity: 1); // только IPoolableEvent
 
-sync.InvokeAction(container);
+sync.InvokeAction(container); // struct/class
 
 var pooledSync = new PooledSyncEventSubject();
 pooledSync.InvokePooledAction<MyEvt>(e => e.Value = 42);
@@ -401,10 +416,8 @@ pooledSync.InvokePooledAction<MyEvt>(e => e.Value = 42);
 // async
 var async = new AsyncEventSubject();
 async.ConfigureAsyncGate<MyEvt>(0.2f, skipIfRunning: true);
-async.EnableReplay<MyEvt>(1);
-async.EnablePooledReplay<MyEvt>(1);
 
-await async.InvokeActionAsync(container);
+await async.InvokeActionAsync(container); // struct/class
 
 var pooledAsync = new PooledAsyncEventSubject();
 await pooledAsync.InvokePooledActionAsync<MyEvt>(e => e.Value = 42);
@@ -414,7 +427,9 @@ await pooledAsync.InvokePooledActionAsync<MyEvt>(e => e.Value = 42);
 
 ---
 
-## 10. IPoolableEvent (контракт)
+## 10. IPoolableEvent (контракт pooled-события)
+
+Только для `class`. Обычный `struct`/`class` без пула этот интерфейс не реализует.
 
 ```csharp
 sealed class MyEvt : IPoolableEvent
@@ -438,8 +453,8 @@ sealed class MyEvt : IPoolableEvent
 | `prop.Subscribe` | `prop.Value = x` |
 | `trigger.Subscribe` | `trigger.Invoke()` |
 | `MessageBroker.Receive&lt;T&gt;().Subscribe` | `MessageBroker.Publish(msg)` |
-| `FastEventHubRx.Receive&lt;T&gt;().Subscribe` | `FastEventHubSync.Publish&lt;T&gt;(setup)` |
-| `AsyncObserverContext.RegisterAsync` + `SubscribeAll` (global) | `FastEventHubAsync.PublishAsync&lt;T&gt;(setup)` |
+| `FastEventHubRx.Receive&lt;T&gt;().Subscribe` | `FastEventHubSync.Publish(evt)` / `Publish&lt;T&gt;(setup)` |
+| `AsyncObserverContext.RegisterAsync` + `SubscribeAll` (global) | `FastEventHubAsync.PublishAsync(evt)` / `PublishAsync&lt;T&gt;(setup)` |
 | `EventBinding.FromEvent(...).Subscribe` | исходный `event?.Invoke(...)` |
 | `SyncObserverContext.Register` + `SubscribeAll` (local) | `subject.InvokeAction` / `InvokePooledAction` |
 | `AsyncObserverContext.RegisterAsync` + `SubscribeAll` (local) | `subject.InvokeActionAsync` / `InvokePooledActionAsync` |

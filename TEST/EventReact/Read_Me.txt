@@ -9,7 +9,7 @@ Namespace: Lucky38.TestReact.EventBusDemo
 Показать практичный случай, где ОБЫЧНЫЙ C# event / прямой вызов методов
 ломается, а глобальные шины UnitReact решают задачу чисто:
 
-  • FastEventHub  — gameplay-пульс (частый, pooled, с Gate)
+  • FastEventHub  — gameplay-пульс (частый, struct/class без пула или pooled, с Gate)
   • MessageBroker — лёгкие UI/лог-сообщения между независимыми системами
 
 Ни Zenject Subject, ни ReactiveProperty, ни EventBinding здесь не нужны.
@@ -39,7 +39,7 @@ Namespace: Lucky38.TestReact.EventBusDemo
      - иметь static event, на который все подписываются.
    При появлении 5-й системы правишь кнопку / static список.
 2) Нет Gate «из коробки» → дабл-клик = 2 урона / 2 VFX / 2 звука.
-3) Нет пула → на частых пульсах аллокации (если тащить class-payload).
+3) Нет пула → на частых пульсах аллокации (если тащить class-payload; struct или pooled-событие решают это).
 4) Lifetime: static event легко течёт, если панель забыла отписаться;
    здесь IDisposable + OnDisable.
 5) Два разных канала (gameplay vs UI-log) на одном C# event =

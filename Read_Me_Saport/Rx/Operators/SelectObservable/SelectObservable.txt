@@ -1,0 +1,35 @@
+# SelectObservable\<TSource, TResult\>
+
+**Namespace:** `Lucky38.UnitReact.Core`  
+**Тип:** `internal class SelectObservable<TSource, TResult> : ISubscribable<TResult>`  
+**Создаётся:** `ReactiveSyncExtensions.Select(...)`
+
+## Зачем
+
+Ленивое преобразование каждого элемента потока. Подписка на источник создаётся только при вызове `Subscribe`.
+
+## Конструктор
+
+```csharp
+internal SelectObservable(ISubscribable<TSource> source, Func<TSource, TResult> selector)
+```
+
+## Создание
+
+```csharp
+ISubscribable<HitEvt> source = FastEventHubRx.Receive<HitEvt>();
+
+ISubscribable<int> damages = source.Select(e => e.Damage);
+```
+
+## Методы
+
+| Метод | Файл |
+|-------|------|
+| `Subscribe(Action<TResult>)` | [Methods/Subscribe.txt](Methods/Subscribe.txt) |
+
+## Поведение
+
+- `selector` вызывается для каждого значения в момент доставки.
+- Одна подписка на `SelectObservable` создаёт одну подписку на исходный поток.
+- Отписка от результата отписывает и от источника.

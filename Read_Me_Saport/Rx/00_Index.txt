@@ -6,6 +6,7 @@
 Rx/
   RxProperty/         — состояние и сигналы
   ExtentionMethods/   — операторы и async-подписка
+  Operators/          — внутренние реализации операторов (SelectObservable, DistinctUntilChangedObservable)
   MessageBroker/
   EventBinding/
   CompositeDisposable/
@@ -27,8 +28,8 @@ Rx/
 
 | Класс | Роль | Файл |
 |-------|------|------|
-| MessageBroker | Простая глобальная шина | [MessageBroker.txt](MessageBroker/MessageBroker.txt) |
-| EventBinding | C# event → подписка | [EventBinding.txt](EventBinding/EventBinding.txt) |
+| MessageBroker | Простая глобальная шина (struct/class) | [MessageBroker.txt](MessageBroker/MessageBroker.txt) |
+| EventBinding | C# event → подписка (struct/class) | [EventBinding.txt](EventBinding/EventBinding.txt) |
 | CompositeDisposable | Сумка отписок | [CompositeDisposable.txt](CompositeDisposable/CompositeDisposable.txt) |
 
 ---
@@ -37,7 +38,18 @@ Rx/
 
 | Класс | Роль | Файл |
 |-------|------|------|
-| ReactiveSyncExtensions | Where / Take / Skip / Gate / AddTo | [ReactiveSyncExtensions.txt](ExtentionMethods/ReactiveSyncExtensions/ReactiveSyncExtensions.txt) |
+| ReactiveSyncExtensions | Select / DistinctUntilChanged / Where / Take / Skip / Gate / AddTo | [ReactiveSyncExtensions.txt](ExtentionMethods/ReactiveSyncExtensions/ReactiveSyncExtensions.txt) |
 | ReactiveAsyncExtensions | SubscribeAsync | [ReactiveAsyncExtensions.txt](ExtentionMethods/ReactiveAsyncExtensions/ReactiveAsyncExtensions.txt) |
+
+---
+
+## Operators (internal)
+
+Реализации, которые возвращают extension-методы. Напрямую не использовать.
+
+| Класс | Extension | Файл |
+|-------|-----------|------|
+| SelectObservable<TSource, TResult> | `Select` | [SelectObservable.txt](Operators/SelectObservable/SelectObservable.txt) |
+| DistinctUntilChangedObservable<T, TKey> | `DistinctUntilChanged` | [DistinctUntilChangedObservable.txt](Operators/DistinctUntilChangedObservable/DistinctUntilChangedObservable.txt) |
 
 Отписка: `IDisposable` или [CompositeDisposable](CompositeDisposable/CompositeDisposable.txt).

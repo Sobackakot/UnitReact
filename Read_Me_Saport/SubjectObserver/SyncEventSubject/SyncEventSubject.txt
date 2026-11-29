@@ -7,6 +7,8 @@
 
 Локальный синхронный диспетчер. Подписка только через `SyncObserverContext`.
 
+Контейнер события — любой `struct`/`class`. `InvokeAction` принимает `in TContainer`.
+
 ## Как применить
 
 ```csharp
@@ -44,8 +46,6 @@ class MyObs : SyncObserverContext, IInitializable
 |-------|----------|------|
 | `InvokeAction<T>` | Доставить событие sync-наблюдателям | [Methods/InvokeAction.txt](Methods/InvokeAction.txt) |
 | `ConfigureGate<T>` | Gate (анти-спам) | [Methods/ConfigureGate.txt](Methods/ConfigureGate.txt) |
-| `EnableReplay<T>` | Replay для непуловых событий | [Methods/EnableReplay.txt](Methods/EnableReplay.txt) |
-| `EnablePooledReplay<T>` | Replay для `IPoolableEvent` | [Methods/EnablePooledReplay.txt](Methods/EnablePooledReplay.txt) |
 
-Обзор: [Gate_и_Replay.txt](../Gate_и_Replay.txt).  
+Обзор: [Gate.txt](../Gate.txt).  
 Для пула вызова — [PooledSyncEventSubject](../PooledSyncEventSubject/PooledSyncEventSubject.txt).

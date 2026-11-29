@@ -1,7 +1,0 @@
-# EnablePooledReplay\<TContainer\>(int capacity = 1)
-
-Replay для pooled-событий (`IPoolableEvent`): в историю кладутся копии, а не живые инстансы из пула.
-
-```csharp
-subject.EnablePooledReplay<MyEvt>(capacity: 1);
-```

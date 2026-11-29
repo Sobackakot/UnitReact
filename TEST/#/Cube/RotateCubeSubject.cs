@@ -11,7 +11,6 @@ public class RotateCubeSubject : PooledAsyncEventSubject, ITickable
     public RotateCubeSubject()
     {
         ConfigureAsyncGate<CubeEventData>(cooldownSeconds: 0f, skipIfRunning: true);
-        EnablePooledReplay<CubeEventData>(capacity: 1);
     }
 
     public void Tick()

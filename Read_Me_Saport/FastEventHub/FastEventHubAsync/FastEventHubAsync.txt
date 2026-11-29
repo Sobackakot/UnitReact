@@ -4,14 +4,22 @@
 
 ## Зачем
 
-Глобальная async-публикация pooled-событий (UniTask).
+Глобальная async-публикация событий (UniTask): `struct`/`class` без пула и pooled-события.
+
+## Событие
+
+Обычное событие — любой `struct`/`class`; pooled-событие — `class : IPoolableEvent, new()`.
 
 ## Вызов
 
 ```csharp
 FastEventHubAsync.ConfigureGate<HitEvt>(0.1f, skipIfRunning: true);
 
-await FastEventHubAsync.PublishAsync<HitEvt>(e => e.Damage = 25);
+// без пула — struct/class
+await FastEventHubAsync.PublishAsync(new HitEvt { Damage = 25 });
+
+// pooled — class : IPoolableEvent
+await FastEventHubAsync.PublishAsync<PooledHitEvt>(e => e.Damage = 25);
 ```
 
 ## Подписка

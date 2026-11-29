@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Lucky38.UnitReact.Core
 {
-    internal static class HubSyncCache<TContainer> where TContainer : class
+    internal static class HubSyncCache<TContainer>
     {
         public static readonly List<Action<TContainer>> Handlers = new();
 

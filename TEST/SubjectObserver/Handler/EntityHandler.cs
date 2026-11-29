@@ -25,7 +25,8 @@ namespace Lucky38.TestReact.EntityScene
 
         public void Initialize()
         { 
-            _selectedEntity.Subscribe(OnSelectionChanged).AddTo(_disposables);
+            _selectedEntity.Where(e => e.Id !=0)
+                .Subscribe(OnSelectionChanged).AddTo(_disposables);
     
             EventBinding.FromEvent<Unit>(
                 h => _buttons.OnIncrementClicked += () => h(Unit.Default),

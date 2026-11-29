@@ -6,6 +6,8 @@
 
 Синхронный observer: регистрация обработчиков и подписка на локальный Subject или глобальный FastEventHub.
 
+`Register<TContainer>` принимает любой `struct`/`class`.
+
 ## Локальный Subject (DI)
 
 ```csharp
@@ -41,7 +43,7 @@ class GlobalSyncObs : SyncObserverContext
     public void Unbind() => UnsubscribeAll();
 }
 
-FastEventHubSync.Publish<HitEvt>(e => { /* ... */ });
+FastEventHubSync.Publish(new HitEvt { /* ... */ }); // struct/class
 ```
 
 ## Отписка

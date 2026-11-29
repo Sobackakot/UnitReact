@@ -2,7 +2,7 @@ using System;
 
 namespace Lucky38.UnitReact.Core
 {
-    /// <summary>Синхронный observer: Register → SubscribeAll → React (вызывает Subject).</summary>
+    /// <summary>Синхронный observer: Register → SubscribeAll → React (вызывает Subject; struct/class).</summary>
     public abstract class SyncObserverContext : ObserverContextBase, ISyncObserverHandler, ISyncObserverRegistrar
     {
         /// <summary>Глобальный режим (FastEventHub).</summary>
@@ -18,7 +18,7 @@ namespace Lucky38.UnitReact.Core
 
         /// <summary>Регистрирует sync-обработчик. После всех Register — SubscribeAll.</summary>
         /// <param name="handler">Действие при событии.</param>
-        public void Register<TContainer>(Action<TContainer> handler) where TContainer : class
+        public void Register<TContainer>(Action<TContainer> handler)
         {
             var type = typeof(TContainer);
             if (registry != null)
@@ -31,7 +31,7 @@ namespace Lucky38.UnitReact.Core
 
         /// <summary>Вызывается Subject'ом. Не вызывайте из игрового кода.</summary>
         /// <param name="container">Экземпляр события.</param>
-        public void React<TContainer>(TContainer container) where TContainer : class
+        public void React<TContainer>(in TContainer container)
         {
             var type = typeof(TContainer);
             if (!router.TryGetHandlers(type, out var delegates))

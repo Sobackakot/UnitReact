@@ -4,6 +4,8 @@
 - SubjectObserver: `PooledSyncEventSubject` / `PooledAsyncEventSubject`
 - FastEventHub: `Publish` / `PublishAsync`
 
+Пул опционален и доступен только для `class : IPoolableEvent, new()`. Обычные `struct`/`class` работают без пула через `Publish(in T)` / `PublishAsync(T)` / `InvokeAction`.
+
 У Rx (MessageBroker, ReactiveProperty, ReactiveTrigger, EventBinding) пула **нет**.
 
 | Класс | Файл |
@@ -14,5 +16,5 @@
 ## Мини-инструкция
 
 1. Класс события: `class MyEvt : IPoolableEvent, new()` + `Release()` сбрасывает все поля  
-2. Вызов: `InvokePooledAction` / `FastEventHubSync.Publish` — пул внутри  
+2. Вызов: `InvokePooledAction` / `FastEventHubSync.Publish<T>(setup)` — пул внутри  
 3. В handler'е **не сохраняйте** ссылку на событие после выхода  

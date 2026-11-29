@@ -5,7 +5,7 @@ using Cysharp.Threading.Tasks;
 
 namespace Lucky38.UnitReact.Core
 {
-    internal static class HubAsyncCache<TContainer> where TContainer : class
+    internal static class HubAsyncCache<TContainer>
     {
         public static readonly List<Func<TContainer, CancellationToken, UniTask>> Handlers = new();
 

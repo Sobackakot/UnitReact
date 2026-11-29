@@ -3,12 +3,12 @@ using UnityEngine;
 
 namespace Lucky38.UnitReact.Core
 {
-    /// <summary>Синхронный Subject: InvokeAction + gate/replay из базовых классов.</summary>
+    /// <summary>Синхронный Subject: InvokeAction + gate из базовых классов (struct/class).</summary>
     public class SyncEventSubject : SyncGatedSubject, ISyncEventSubject
     {
         /// <summary>Доставляет событие всем sync-наблюдателям.</summary>
         /// <param name="container">Экземпляр события.</param>
-        public void InvokeAction<TContainer>(TContainer container) where TContainer : class
+        public void InvokeAction<TContainer>(in TContainer container)
         {
             Validate(typeof(TContainer), typeof(Action<TContainer>));
 
@@ -17,7 +17,6 @@ namespace Lucky38.UnitReact.Core
 
             try
             {
-                RecordHistory(container);
                 var live = SnapshotSyncObserver(typeof(TContainer));
                 try
                 {
@@ -25,7 +24,7 @@ namespace Lucky38.UnitReact.Core
                     {
                         try
                         {
-                            o.React(container);
+                            o.React(in container);
                         }
                         catch (Exception e)
                         {

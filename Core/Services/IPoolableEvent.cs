@@ -6,7 +6,4 @@ namespace Lucky38.UnitReact.Core
         /// <summary>Сброс полей перед возвратом в <see cref="EventPool{TContainer}"/>.</summary>
         void Release();
     }
-
-    /// <summary>Маркер непулового события (внутренний).</summary>
-    internal interface IStandardEvent { }
 }
