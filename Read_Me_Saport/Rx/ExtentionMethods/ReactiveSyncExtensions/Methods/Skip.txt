@@ -1,3 +1,0 @@
-# Skip\<T\>(int count)
-
-Пропускает первые `count` значений. Удобно: `hp.Skip(1)` — без initial от ReactiveProperty.

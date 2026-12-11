@@ -1,3 +1,0 @@
-# Unit.Default
-
-Единственный экземпляр. Передаётся подписчикам при `ReactiveTrigger.Invoke()`.

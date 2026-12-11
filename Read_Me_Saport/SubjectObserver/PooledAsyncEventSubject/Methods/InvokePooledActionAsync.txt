@@ -1,3 +1,0 @@
-# InvokePooledActionAsync\<TContainer\>(Action\<TContainer\> fill)
-
-Пул → fill → `InvokeActionAsync` → Release. `TContainer : class, IPoolableEvent, new()`.

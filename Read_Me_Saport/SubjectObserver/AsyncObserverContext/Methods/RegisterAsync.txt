@@ -1,3 +1,0 @@
-# RegisterAsync\<TContainer\>(Func\<TContainer, CancellationToken, UniTask\> handler)
-
-Регистрирует async-обработчик для `TContainer` (любой `struct`/`class`). Затем — `SubscribeAll()`.

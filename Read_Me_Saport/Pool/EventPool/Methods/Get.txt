@@ -1,3 +1,0 @@
-# Get() → TContainer
-
-Берёт экземпляр из пула или создаёт `new TContainer()`.

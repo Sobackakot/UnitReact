@@ -1,3 +1,0 @@
-# Receive\<TContainer\>() → ISubscribable\<TContainer\>
-
-Поток sync-событий хаба для операторов и `Subscribe`. `TContainer` — любой `struct`/`class`.

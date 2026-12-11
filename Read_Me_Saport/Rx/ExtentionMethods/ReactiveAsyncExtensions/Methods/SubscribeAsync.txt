@@ -1,5 +1,0 @@
-# SubscribeAsync\<T\>(Func\<T, CancellationToken, UniTask\> asyncAction, CancellationToken token = default)
-
-Вешает async-колбэк. `OperationCanceledException` игнорируется, остальные исключения логируются.
-
-**Возврат:** `IDisposable` для отписки.

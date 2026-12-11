@@ -1,3 +1,0 @@
-# Subscribe\<TContainer\>(Func\<TContainer, CancellationToken, UniTask\> handler)
-
-Прямая async-подписка на хаб. `TContainer` — любой `struct`/`class`. Возвращает `IDisposable`.

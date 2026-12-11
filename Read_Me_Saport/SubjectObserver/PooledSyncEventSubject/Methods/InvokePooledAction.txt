@@ -1,3 +1,0 @@
-# InvokePooledAction\<TContainer\>(Action\<TContainer\> fill)
-
-Пул → `fill` → sync-вызов → возврат в пул. `TContainer : class, IPoolableEvent, new()`.

@@ -1,3 +1,0 @@
-# Clear() / Dispose()
-
-Снимают всех подписчиков. `Dispose()` = `Clear()`.

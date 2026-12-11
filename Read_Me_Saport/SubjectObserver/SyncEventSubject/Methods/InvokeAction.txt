@@ -1,3 +1,0 @@
-# InvokeAction\<TContainer\>(in TContainer container)
-
-Доставляет событие всем sync-наблюдателям. `TContainer` — любой `struct`/`class`, передаётся по `in`.
