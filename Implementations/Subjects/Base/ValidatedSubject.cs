@@ -1,12 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-
 namespace Lucky38.UnitReact.Core
 {
     /// <summary>Subject с проверкой сигнатур делегатов.</summary>
-    [EditorBrowsable(EditorBrowsableState.Never)]
-    public abstract class ValidatedSubject : EventSubjectBase, IActionSignatureRegistry
+    internal abstract class ValidatedSubject : EventSubjectBase, IActionSignatureRegistry
     {
         protected readonly Dictionary<Type, Type> signatures = new();
 

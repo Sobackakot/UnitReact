@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Threading;
 
 namespace Lucky38.UnitReact.Core
 { 
     /// <summary>Асинхронный Subject с cooldown-gate на тип события.</summary>
-    [EditorBrowsable(EditorBrowsableState.Never)]
-    public abstract class AsyncGatedSubject : ValidatedSubject
+    internal sealed class AsyncGatedSubject : ValidatedSubject
     {
         private readonly Dictionary<Type, IAsyncEventGate> _asyncGates = new();
 
@@ -22,7 +20,7 @@ namespace Lucky38.UnitReact.Core
             _asyncGates[typeof(TContainer)] = new AsyncEventGate(cooldownSeconds, skipIfRunning);
         }
 
-        protected bool TryEnterAsyncGate(Type eventType, out CancellationToken token)
+        public bool TryEnterAsyncGate(Type eventType, out CancellationToken token)
         {
             if (_asyncGates.TryGetValue(eventType, out IAsyncEventGate gate))
                 return gate.TryEnter(out token);
@@ -31,7 +29,7 @@ namespace Lucky38.UnitReact.Core
             return true;
         }
 
-        protected void ExitAsyncGate(Type eventType)
+        public void ExitAsyncGate(Type eventType)
         {
             if (_asyncGates.TryGetValue(eventType, out var gate))
                 gate.Exit();

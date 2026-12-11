@@ -1,12 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-
 namespace Lucky38.UnitReact.Core
 { 
     /// <summary>Синхронный Subject с cooldown-gate на тип события.</summary>
-    [EditorBrowsable(EditorBrowsableState.Never)]
-    public abstract class SyncGatedSubject : ValidatedSubject
+    internal sealed class SyncGatedSubject : ValidatedSubject
     {
         private readonly Dictionary<Type, ISyncEventGate> _gates = new();
 
@@ -18,7 +15,7 @@ namespace Lucky38.UnitReact.Core
             _gates[typeof(TContainer)] = new SyncEventGate(cooldownSeconds, skipIfRunning);
         }
 
-        protected bool TryEnterGate(Type eventType)
+        public bool TryEnterGate(Type eventType)
         {
             if (_gates.TryGetValue(eventType, out var gate))
                 return gate.TryEnter();
@@ -26,7 +23,7 @@ namespace Lucky38.UnitReact.Core
             return true;
         }
 
-        protected void ExitGate(Type eventType)
+        public void ExitGate(Type eventType)
         {
             if (_gates.TryGetValue(eventType, out var gate))
                 gate.Exit();

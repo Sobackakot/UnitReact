@@ -7,6 +7,6 @@ namespace Lucky38.UnitReact.Core
     {
         /// <summary>Вызывает все async-обработчики для <typeparamref name="TContainer"/>.</summary>
         /// <param name="container">Экземпляр события.</param>
-        UniTask InvokeActionAsync<TContainer>(TContainer container);
+        UniTask PublishAsync<TContainer>(TContainer container);
     }
 }

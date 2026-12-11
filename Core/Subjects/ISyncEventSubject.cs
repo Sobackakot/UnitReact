@@ -5,6 +5,6 @@ namespace Lucky38.UnitReact.Core
     {
         /// <summary>Вызывает все sync-обработчики для <typeparamref name="TContainer"/>.</summary>
         /// <param name="container">Экземпляр события.</param>
-        void InvokeAction<TContainer>(in TContainer container);
+        void Publish<TContainer>(in TContainer container);
     }
 }

@@ -1,12 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-
 namespace Lucky38.UnitReact.Core
 { 
     /// <summary>База Subject (weak-подписки). Используйте Sync/AsyncEventSubject.</summary>
-    [EditorBrowsable(EditorBrowsableState.Never)]
-    public abstract class EventSubjectBase : IEventSubjectCore
+    internal abstract class EventSubjectBase : IEventSubjectCore
     {
         private readonly Dictionary<Type, List<WeakObserverLink>> observers = new();
 
@@ -16,7 +13,7 @@ namespace Lucky38.UnitReact.Core
             TryAddObserver(eventType, observer);
         }
 
-        protected bool TryAddObserver(Type eventType, IObserver observer)
+        public bool TryAddObserver(Type eventType, IObserver observer)
         {
             if (!observers.TryGetValue(eventType, out var list))
                 observers[eventType] = list = new List<WeakObserverLink>();
@@ -41,9 +38,9 @@ namespace Lucky38.UnitReact.Core
             if (list.Count == 0) observers.Remove(eventType);
         }
 
-        protected List<ISyncObserverHandler> SnapshotSyncObserver(Type t)
+        public List<SyncObserverContext> SnapshotSyncObserver(Type t)
         {
-            var result = ListPool<ISyncObserverHandler>.Rent();
+            var result = ListPool<SyncObserverContext>.Rent();
             if (!observers.TryGetValue(t, out var list)) return result;
              
             for (int i = 0; i < list.Count;)
@@ -54,7 +51,7 @@ namespace Lucky38.UnitReact.Core
                     continue;
                 }
 
-                if (o is ISyncObserverHandler syncObserver)
+                if (o is SyncObserverContext syncObserver)
                     result.Add(syncObserver);
 
                 i++;
@@ -64,9 +61,9 @@ namespace Lucky38.UnitReact.Core
             return result;
         }
 
-        protected List<IAsyncObserverHandler> SnapshotAsyncObserver(Type t)
+        public List<AsyncObserverContext> SnapshotAsyncObserver(Type t)
         {
-            var result = ListPool<IAsyncObserverHandler>.Rent();
+            var result = ListPool<AsyncObserverContext>.Rent();
             if (!observers.TryGetValue(t, out var list)) return result;
 
             for (int i = 0; i < list.Count;)
@@ -77,7 +74,7 @@ namespace Lucky38.UnitReact.Core
                     continue;
                 }
 
-                if (o is IAsyncObserverHandler asyncObserver)
+                if (o is AsyncObserverContext asyncObserver)
                     result.Add(asyncObserver);
 
                 i++;
