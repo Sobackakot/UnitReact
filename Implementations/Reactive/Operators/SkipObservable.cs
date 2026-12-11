@@ -2,6 +2,7 @@ using System;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Поток, который отбрасывает первые N значений и затем передаёт остальные.</summary>
     internal class SkipObservable<T> : ISubscribable<T>
     {
         private readonly ISubscribable<T> _source;

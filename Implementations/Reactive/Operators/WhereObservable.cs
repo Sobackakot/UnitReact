@@ -2,6 +2,7 @@ using System;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Поток, который пропускает дальше только значения, прошедшие предикат Where.</summary>
     internal class WhereObservable<T> : ISubscribable<T>
     {
         private readonly ISubscribable<T> _source;

@@ -4,6 +4,7 @@ using System.Threading;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Подписка Take: считает вызовы и снимает себя после заданного числа.</summary>
     internal sealed class TakeSubscription<T> : IDisposable
     {
         private static readonly ConcurrentBag<TakeSubscription<T>> _pool = new();

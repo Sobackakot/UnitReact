@@ -2,6 +2,7 @@ using System;
 
 namespace Lucky38.UnitReact.Core
 { 
+    /// <summary>Слабая ссылка на наблюдателя: мёртвую запись можно выбросить из списка subject.</summary>
     internal sealed class WeakObserverLink
     {
         private readonly WeakReference<IObserver> _weak; 

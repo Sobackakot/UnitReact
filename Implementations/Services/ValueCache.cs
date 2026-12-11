@@ -4,6 +4,7 @@ using System.Collections.Generic;
 namespace Lucky38.UnitReact.Core
 {
      
+    /// <summary>Хранит последнее значение по типу события и сообщает, изменилось ли оно.</summary>
     internal class ValueCache<TValue> : IValueCache<TValue>
     {
          

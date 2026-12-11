@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Проверяет, что у типа события на хабе одна сигнатура делегата.</summary>
     internal static class HubSignatureValidator
     {
         private static readonly Dictionary<Type, Type> _signatures = new();

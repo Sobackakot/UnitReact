@@ -4,6 +4,7 @@ using System.Threading;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Билет отписки: Dispose вызывает действие, которое снимает обработчик.</summary>
     internal class Subscription : IDisposable
     {
         // Используем ConcurrentBag для потокобезопасности пула

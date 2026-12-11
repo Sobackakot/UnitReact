@@ -2,8 +2,10 @@ using System.Threading;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Хранит async-gate хаба по типу события и решает, пропускать ли PublishAsync.</summary>
     internal static class HubAsyncGateManager
     {
+        /// <summary>Gate асинхронного хаба для одного типа события.</summary>
         private static class Cache<TContainer>
         {
             public static HubAsyncGate Gate;

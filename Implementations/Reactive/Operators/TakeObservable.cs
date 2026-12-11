@@ -2,6 +2,7 @@ using System;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Поток, который отдаёт первые N значений и после этого закрывает подписку.</summary>
     internal class TakeObservable<T> : ISubscribable<T>
     {
         private readonly ISubscribable<T> _source;

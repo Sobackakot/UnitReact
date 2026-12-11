@@ -13,6 +13,7 @@ namespace Lucky38.UnitReact.Core
             return new EventObservable<T>(add, remove);
         }
 
+        /// <summary>Подписка, которая вешает обработчик на чужой C# event и снимает его в Dispose.</summary>
         private class EventObservable<T> : ISubscribable<T>
         {
             private readonly Action<Action<T>> _add;

@@ -3,6 +3,7 @@ using System.Threading;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Пауза между синхронными вызовами. Пока она не прошла, TryEnter возвращает false.</summary>
     internal class SyncEventGate : ISyncEventGate
     {
         public SyncEventGate(float cooldownSeconds, bool skipIfRunning)

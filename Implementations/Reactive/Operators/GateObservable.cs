@@ -2,6 +2,7 @@ using System;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Поток с паузой: повтор ближе заданного интервала до подписчика не доходит.</summary>
     internal class GateObservable<T> : ISubscribable<T>
     {
         private readonly ISubscribable<T> _source;

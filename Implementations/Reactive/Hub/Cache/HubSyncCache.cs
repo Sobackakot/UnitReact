@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Синхронный список обработчиков хаба для одного типа события.</summary>
     internal static class HubSyncCache<TContainer>
     {
         public static readonly List<Action<TContainer>> Handlers = new();

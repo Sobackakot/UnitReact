@@ -11,6 +11,7 @@ namespace Lucky38.UnitReact.Core
             return new HubObservable<TContainer>();
         }
 
+        /// <summary>Подписка на синхронный кэш хаба для одного типа.</summary>
         private class HubObservable<TContainer> : ISubscribable<TContainer>
         {
             public IDisposable Subscribe(Action<TContainer> action)

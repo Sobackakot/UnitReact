@@ -2,6 +2,7 @@ using System.Threading;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Gate асинхронного хаба: пауза и завершение текущей рассылки.</summary>
     internal class HubAsyncGate : SyncEventGate
     {
         private CancellationTokenSource _cts;

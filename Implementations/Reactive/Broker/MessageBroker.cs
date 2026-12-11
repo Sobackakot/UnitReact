@@ -5,6 +5,7 @@ namespace Lucky38.UnitReact.Core
     /// <summary>Глобальный message bus: отдельный канал на каждый тип T (struct/class).</summary>
     public static class MessageBroker
     {
+        /// <summary>Один канал брокера на тип сообщения.</summary>
         private static class Cache<T>
         {
             public static readonly Subject<T> Instance = new Subject<T>();

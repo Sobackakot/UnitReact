@@ -3,6 +3,7 @@ using System.Threading;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Пауза между асинхронными вызовами и токен, которым можно отменить текущую рассылку.</summary>
     internal sealed class AsyncEventGate : SyncEventGate, IAsyncEventGate
     {
         private CancellationTokenSource _cts;

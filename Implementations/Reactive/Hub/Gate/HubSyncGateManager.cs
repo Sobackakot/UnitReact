@@ -2,8 +2,10 @@ using System;
 
 namespace Lucky38.UnitReact.Core
 {
+    /// <summary>Хранит sync-gate хаба по типу события и решает, пропускать ли Publish.</summary>
     internal static class HubSyncGateManager
     {
+        /// <summary>Gate синхронного хаба для одного типа события.</summary>
         private static class Cache<TContainer>
         {
             public static SyncEventGate Gate;
