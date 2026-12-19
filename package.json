@@ -1,0 +1,10 @@
+{
+  "name": "com.sobackakot.unitreact",
+  "version": "1.0.0",
+  "displayName": "UnitReact",
+  "description": "Reactive event framework for Unity",
+  "unity": "2021.3",
+  "dependencies": {
+    "com.cysharp.unitask": "2.5.10"
+  }
+}
